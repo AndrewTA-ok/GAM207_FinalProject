@@ -1,0 +1,97 @@
+GAM 207 Final Project Part I — Arena Shooter (UE 5.8)
+-----------------------------------------------------
+
+Introduction
+This project is a first-person arena shooter created in Unreal Engine 5.8 for GAM 207 Final Project Part I. 
+This README provides a compact overview of the project structure, major systems, and folder hierarchy as 
+they appear in the Content Drawer. It is intended to help reviewers understand how the game is organized 
+and how the core gameplay systems are implemented.
+
+-----------------------------------------------------
+Content Drawer Hierarchy (Exact Project Structure)
+/Game
+/Game/AI
+/Game/AI/Tasks
+/Game/AnimStarterPack
+/Game/AnimStarterPack/UE4_Mannequin
+/Game/AnimStarterPack/UE4_Mannequin/Materials
+/Game/AnimStarterPack/UE4_Mannequin/Mesh
+/Game/AnimStarterPack/UE4_Mannequin/Textures
+/Game/Game
+/Game/Map
+/Game/Map/_GENERATED
+/Game/Map/_GENERATED/andby
+/Game/Pickups
+/Game/Player
+/Game/Spawner
+/Game/WorkBench_1
+/Game/WorkBench_1/Animations
+/Game/WorkBench_1/Blueprints
+
+-----------------------------------------------------
+Folder Descriptions
+
+/AI
+Contains AI Character(AIChar_BP), AI Controller(AICont_BP), Behavior Tree(AI_BT), Blackboard(AI_BB), Widget(AI_W), and BTTasks(/Tasks). 
+Defines enemy movement, sight detection, shooting, damage, and respawn behavior.
+
+/AI/Tasks
+Contains Focus, MovetoLocation, Shoot, StopShooting, WanderTask_BP.
+Custom Behavior Tree tasks for movement, focus, shooting, and stopping shooting. MovetoLocation for zeroing on player.
+
+/AnimStarterPack
+Animation assets used for both Player and AI, including skeletal mesh, materials, textures, and animations. Blessed by the SNHU education faculty.
+
+/Game
+Contains ArenaPlayers and Score_W, Widget that show data and scores.
+
+/Map
+Main arena level and auto-generated lighting/build data. Arena4Andy and GAM207_GameMode.
+
+/Pickups
+Health Pickup and additional gameplay pickup (Speed, Damage, or Shield). Modifies player/AI stats. Contains AI_Child_Plus, AI_Pickup_M(master),AIis4merge(StaticMesh), Andy4Plus(health bonus for player), EnergyShield_M(master) etc.
+
+/Player
+Player Character Blueprint(PlayerChar_BP), projectile firing(PlayerProj_BP), HUD(Player_W), and and controller(PlayerCont_BP). 
+/Spawner
+Blueprints responsible for spawning AI or other gameplay actors.
+
+/WorkBench_1
+Custom working folder for prototypes, updated Blueprints, and animation logic.
+Includes subfolders for Animations and Blueprints. A spinoff of /AnimStarterPack and subsets.
+
+-----------------------------------------------------
+Major Systems Overview
+
+Player Systems
+WASD movement, mouse look, projectile firing, damage handling, HUD health bar, respawn logic.
+
+AI Systems
+Behavior Tree-driven movement, Sight perception, projectile firing, damage handling, 3D health bar, respawn logic.
+
+HUD Systems
+Player health bar, AI 3D health bar, crosshair, score widget with player/AI names and scores.
+
+Pickups
+Health Pickup increases max health. Additional pickup provides temporary stat boost.
+
+Projectiles
+Player and AI projectiles use ApplyDamage on hit. Includes movement, collision, and damage values.
+
+-----------------------------------------------------
+Known Bugs (Current Build)
+- AI may freeze if Blackboard keys fail to update.
+- Projectile collision may fail depending on spawn transform.
+- Score widget may not refresh immediately after respawn.
+- Animation transitions may appear stiff at certain speeds.
+
+-----------------------------------------------------
+How to Play
+Move with WASD, look with the mouse, shoot with left-click. Defeat the AI to gain score. 
+Collect pickups for temporary advantages. Respawn occurs automatically after death.
+
+-----------------------------------------------------
+Conclusion
+This README summarizes the project’s structure and gameplay systems for quick reference. 
+It documents how the arena shooter is organized in UE 5.8 and supports the final Module 7-1 submission 
+by providing clear insight into the project hierarchy and implemented features.
